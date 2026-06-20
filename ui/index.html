@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Agent Travel Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="navbar-brand">
+                    <span class="logo">✈️</span>
+                    <h1>Travel Assistant</h1>
+                </div>
+                <div class="navbar-actions">
+                    <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Container -->
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h2>Your Intelligent Travel Planning Companion</h2>
+                    <p>Powered by Multi-Agent AI System</p>
+                    <div class="hero-badges">
+                        <span class="badge">🤖 AI-Powered</span>
+                        <span class="badge">🌍 Multi-Agent</span>
+                        <span class="badge">⚡ Real-time</span>
+                    </div>
+                </div>
+            </section>
+
+            <div class="main-layout">
+                <!-- Chat Section -->
+                <section class="chat-section">
+                    <div class="chat-container">
+                        <!-- Messages Display -->
+                        <div class="messages-container" id="messagesContainer">
+                            <div class="welcome-message">
+                                <h3>Welcome to AI Travel Assistant</h3>
+                                <p>Ask me about flights, hotels, itineraries, and reviews!</p>
+                                <div class="sample-queries">
+                                    <p>Try asking:</p>
+                                    <button class="sample-query" onclick="setSampleQuery('I want to plan a trip to Paris for 7 days')">Plan Paris trip</button>
+                                    <button class="sample-query" onclick="setSampleQuery('Find flights to Tokyo and hotels')">Tokyo flights & hotels</button>
+                                    <button class="sample-query" onclick="setSampleQuery('Tell me about hotels in Barcelona')">Barcelona hotels</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Input Area -->
+                        <div class="input-area">
+                            <textarea 
+                                id="userInput" 
+                                class="input-field" 
+                                placeholder="Ask me about your travel plans..."
+                                rows="3"
+                            ></textarea>
+                            <button class="send-button" id="sendButton" onclick="sendMessage()">
+                                <span class="button-text">Send</span>
+                                <span class="button-icon">→</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Activity Panel -->
+                <section class="activity-panel">
+                    <div class="activity-header">
+                        <h3>System Status</h3>
+                        <div class="status-indicator" id="statusIndicator">
+                            <span class="status-dot"></span>
+                            <span class="status-text">Ready</span>
+                        </div>
+                    </div>
+
+                    <!-- Supervisor Status -->
+                    <div class="activity-card">
+                        <h4>👔 Supervisor</h4>
+                        <div class="supervisor-status" id="supervisorStatus">
+                            <p class="status-idle">Waiting for request...</p>
+                        </div>
+                    </div>
+
+                    <!-- Agent Activity Log -->
+                    <div class="activity-card">
+                        <h4>🤖 Agent Activity</h4>
+                        <div class="agents-log" id="agentsLog">
+                            <p class="empty-state">No agents running</p>
+                        </div>
+                    </div>
+
+                    <!-- Execution Timeline -->
+                    <div class="activity-card">
+                        <h4>⏱️ Execution Timeline</h4>
+                        <div class="timeline" id="executionTimeline">
+                            <p class="empty-state">Timeline will appear here</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <h3>Travel Assistant Results</h3>
+                    <button class="close-results" onclick="closeResults()">✕</button>
+                </div>
+
+                <!-- Flight Results -->
+                <div class="result-card flight-result" id="flightResult" style="display: none;">
+                    <div class="result-header">
+                        <h4>✈️ Flight Options</h4>
+                        <span class="agent-badge">Flight Agent</span>
+                    </div>
+                    <div class="result-content" id="flightContent"></div>
+                </div>
+
+                <!-- Hotel Results -->
+                <div class="result-card hotel-result" id="hotelResult" style="display: none;">
+                    <div class="result-header">
+                        <h4>🏨 Hotel Recommendations</h4>
+                        <span class="agent-badge">Hotel Agent</span>
+                    </div>
+                    <div class="result-content" id="hotelContent"></div>
+                </div>
+
+                <!-- Reviews Results -->
+                <div class="result-card reviews-result" id="reviewsResult" style="display: none;">
+                    <div class="result-header">
+                        <h4>⭐ Reviews & Analysis</h4>
+                        <span class="agent-badge">Reviews Agent</span>
+                    </div>
+                    <div class="result-content" id="reviewsContent"></div>
+                </div>
+
+                <!-- Planning Results -->
+                <div class="result-card planning-result" id="planningResult" style="display: none;">
+                    <div class="result-header">
+                        <h4>📅 Travel Itinerary</h4>
+                        <span class="agent-badge">Planning Agent</span>
+                    </div>
+                    <div class="result-content" id="planningContent"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Loading Skeleton -->
+    <div class="loading-skeleton" id="loadingSkeleton" style="display: none;">
+        <div class="skeleton-card">
+            <div class="skeleton-header"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line short"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

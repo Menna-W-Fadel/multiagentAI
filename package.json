@@ -1,0 +1,34 @@
+{
+  "name": "multi-agent-travel-assistant",
+  "version": "1.0.0",
+  "description": "A comprehensive multi-agent travel assistant system using Node.js, Express, and LangChain",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "travel",
+    "multi-agent",
+    "langchain",
+    "openai",
+    "gemini"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@langchain/anthropic": "^0.0.10",
+    "@langchain/core": "^0.1.45",
+    "@langchain/openai": "^0.0.13",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.18.2",
+    "langchain": "^0.1.28",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
